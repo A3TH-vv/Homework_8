@@ -1,13 +1,13 @@
 class Car:
-    def __init__(self, car_id, brand, model, year, is_available=True):
+    def __init__(self, car_id, make, model, year, available=True):
         self.car_id = car_id
-        self.brand = brand
+        self.make = make
         self.model = model
         self.year = year
-        self.is_available = is_available
+        self.available = available
 
     def mark_as_rented(self):
-        print("Метод буде реалізовано пізніше.")
+        self.available = False
 
     def mark_as_available(self):
-        print("Метод буде реалізовано пізніше.")
+        self.available = True

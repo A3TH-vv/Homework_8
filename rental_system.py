@@ -1,12 +1,16 @@
 import pandas as pd
+
 from rental import Rental
 from car import Car
+from playlist_service import PlaylistService
+
 
 class RentalSystem:
     def __init__(self, csv_file="cars.csv"):
         self.csv_file = csv_file
         self.cars = []
         self.rentals = []
+        self.playlist_service = PlaylistService()
         self.load_cars()
 
     def load_cars(self):
@@ -18,7 +22,7 @@ class RentalSystem:
                 row['make'],
                 row['model'],
                 row['year'],
-                available=(row['available'].lower() == 'yes')
+                available=(str(row['available']).lower() == 'yes')
             )
             self.cars.append(car)
 
@@ -60,6 +64,14 @@ class RentalSystem:
         rental = Rental(rental_id, customer, car, start_date, end_date)
         self.rentals.append(rental)
         return rental
+
+    def add_playlist_option(self, rental, playlist_name):
+        playlist_link = self.playlist_service.get_playlist_link(playlist_name)
+        if not playlist_link:
+            return False
+
+        rental.set_playlist_option(playlist_name, playlist_link)
+        return True
 
     def cancel_rental(self, car_id):
         rental = next((r for r in self.rentals if r.car.car_id == car_id), None)

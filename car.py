@@ -1,10 +1,10 @@
 class Car:
     def __init__(self, car_id, make, model, year, available=True):
-        self.car_id = car_id
+        self.car_id = int(car_id)
         self.make = make
         self.model = model
-        self.year = year
-        self.available = available
+        self.year = int(year)
+        self.available = bool(available)
 
     def mark_as_rented(self):
         self.available = False
